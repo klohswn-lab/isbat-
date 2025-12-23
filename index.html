@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر | منتج رائع</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px 20px;
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            position: relative;
+        }
+        
+        .store-name {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .store-tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .store-image {
+            width: 90%;
+            max-width: 600px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 5px solid white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            margin: 15px 0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-link i {
+            margin-left: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .snapchat { background-color: #FFFC00; color: #000; }
+        .tiktok { background-color: #000000; }
+        .whatsapp { background-color: #25D366; }
+        
+        .product-section {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .product-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .product-image {
+            width: 100%;
+            max-width: 400px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+        
+        .product-details {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .product-price {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .buy-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin: 20px 0;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+        }
+        
+        .buy-btn:hover {
+            background-color: #219653;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .buy-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .order-form {
+            width: 100%;
+            max-width: 500px;
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #27ae60;
+            outline: none;
+        }
+        
+        .submit-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .close-form {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .close-form:hover {
+            background-color: #c0392b;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+        
+        .copyright {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .store-name {
+                font-size: 1.8rem;
+            }
+            
+            .product-title {
+                font-size: 1.5rem;
+            }
+            
+            .product-price {
+                font-size: 2rem;
+            }
+            
+            .store-image {
+                height: 250px;
+            }
+            
+            .product-image {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .store-image {
+                height: 200px;
+            }
+            
+            .product-image {
+                height: 250px;
+            }
+            
+            .product-section {
+                padding: 20px;
+            }
+            
+            .order-form {
+                padding: 20px 15px;
+            }
+            
+            .social-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="store-name">متجر |اي بن انك</h1>
+            <p class="store-tagline">أفضل المنتجات بأفضل الأسعار</p>
+            
+            <!-- صورة المتجر -->
+            <img src="nqq .jpg" alt="صورة المتجر" class="store-image">
+            
+            <!-- روابط التواصل الاجتماعي -->
+            <div class="social-links">
+                <a href="https://snapchat.com/add/xz_ye25" target="_blank" class="social-link snapchat">
+                    <i class="fab fa-snapchat"></i>
+                    <span>سناب شات: xz_ye25</span>
+                </a>
+                <a href="https://tiktok.com/@v_1h4" target="_blank" class="social-link tiktok">
+                    <i class="fab fa-tiktok"></i>
+                    <span>تيك توك: v_1h4</span>
+                </a>
+                <a href="https://wa.me/966558364579" target="_blank" class="social-link whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>واتس اب: 0558364579</span>
+                </a>
+            </div>
+        </header>
+        
+        <section class="product-section">
+            <h2 class="product-title">حساب روكت </h2>
+            
+            <!-- صورة المنتج -->
+            <img src="le.png" alt="صورة المنتج" class="product-image">
+            
+            <div class="product-details">
+                <div class="product-price">ريال٢٢٥</div>
+                <button id="buyBtn" class="buy-btn">
+                    <i class="fas fa-shopping-cart"></i> شراء المنتج
+                </button>
+                
+                <!-- نموذج الطلب -->
+                <div id="orderForm" class="order-form">
+                    <h3 class="form-title">أكمل بيانات الطلب</h3>
+                    
+                    <div id="message" class="message"></div>
+                    
+                    <form id="emailForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف *</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">العنوان (اختياري)</label>
+                            <textarea id="address" class="form-control" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>المنتج:حساب روكت</label>
+                            <input type="text" class="form-control" value="حساب روكت" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>السعر:ريال٢٢٥</label>
+                            <input type="text" class="form-control" value="ريال٢٢٥" readonly>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">إرسال الطلب</button>
+                    </form>
+                    
+                    <button id="closeForm" class="close-form">إلغاء</button>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>جميع الحقوق محفوظة &copy; 2025 متجر| اي بن انك</p>
+            <div class="copyright">
+                <p>التواصل عبر: سناب شات xz_ye25 | تيك توك v_1h4 | واتس اب 0558364579</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- إضافة مكتبة EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script>
+        // تهيئة EmailJS
+        (function() {
+            emailjs.init("nnDSrrhi2y69kCbHN");
+        })();
+        
+        // عناصر DOM
+        const buyBtn = document.getElementById('buyBtn');
+        const orderForm = document.getElementById('orderForm');
+        const closeForm = document.getElementById('closeForm');
+        const emailForm = document.getElementById('emailForm');
+        const messageDiv = document.getElementById('message');
+        
+        // عند النقر على زر الشراء
+        buyBtn.addEventListener('click', function() {
+            orderForm.style.display = 'block';
+            buyBtn.style.display = 'none';
+            messageDiv.style.display = 'none';
+            
+            // تمرير إلى بداية النموذج
+            window.scrollTo({
+                top: orderForm.offsetTop - 50,
+                behavior: 'smooth'
+            });
+        });
+        
+        // عند النقر على زر الإلغاء
+        closeForm.addEventListener('click', function() {
+            orderForm.style.display = 'none';
+            buyBtn.style.display = 'inline-block';
+            messageDiv.style.display = 'none';
+            emailForm.reset();
+        });
+        
+        // عند إرسال النموذج
+        emailForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع بيانات النموذج
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value || 'لم يتم تحديد عنوان',
+                product: 'حساب روكت ',
+                price: 'حساب روكت ',
+                date: new Date().toLocaleDateString('ar-SA')
+            };
+            
+            // إرسال البيانات عبر EmailJS
+            emailjs.send('ldkd_8228', 'haon_82n', formData)
+                .then(function(response) {
+                    console.log('تم الإرسال بنجاح:', response.status, response.text);
+                    showMessage('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.', 'success');
+                    emailForm.reset();
+                    
+                    // إخفاء النموذج بعد 3 ثواني
+                    setTimeout(function() {
+                        orderForm.style.display = 'none';
+                        buyBtn.style.display = 'inline-block';
+                    }, 3000);
+                }, function(error) {
+                    console.log('فشل الإرسال:', error);
+                    showMessage('حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.', 'error');
+                });
+        });
+        
+        // دالة لعرض الرسائل
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            // تمرير إلى الرسالة
+            window.scrollTo({
+                top: messageDiv.offsetTop - 50,
+                behavior: 'smooth'
+            });
+        }
+        
+        // التأكد من أن النموذج مخفي عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', function() {
+            orderForm.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
+</body>
+
+</html>
